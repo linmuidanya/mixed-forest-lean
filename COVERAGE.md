@@ -3,7 +3,7 @@
 Let $N=\sum_{k\in F} k$ count vertices, $h=\sum_{k\in F}\lfloor k/2\rfloor$, $b=h-2$ and $B_b(n)=bn-\binom{b+1}{2}$. Put $\delta=1$ when a component has order two and $\eta=1$ when there is just one even component. The value for $n\ge N+\delta$ is
 
 $$
-\max\{\binom{N-2-\delta}{2}+1, B_b(n)+1+\eta\}.
+\max(\binom{N-2-\delta}{2}+1, B_b(n)+1+\eta).
 $$
 
 For $n=N$ with $\delta=1$ the value is $\binom{N-3}{2}+1+\mathbf 1_{3\notin F}$. All equalities below concern the actual anti-Ramsey maximum defined in EvenForest.
@@ -15,7 +15,7 @@ For $n=N$ with $\delta=1$ the value is $\binom{N-3}{2}+1+\mathbf 1_{3\notin F}$.
 | No $P_2$ | All $n\ge N$ | [antiRamsey_mixed_no_edge](MixedForest/Main.lean) |
 | At least one $P_2$ | All $n>N$ and the separate endpoint $n=N$ | [antiRamsey_mixed_edge, antiRamsey_mixed_edge_spanning](MixedForest/Main.lean) |
 | Matching number and expanded formula | Every realization of a pattern, then every mixed list on an admissible host | [matchingNumber_realized, matchingNumber, manuscript_classification](MixedForest/Interpretation.lean) |
-| One edge deleted | $\operatorname{ex}(n,F^-)=\operatorname{AR}(n,F)-1$ for $n\ge N+\delta$ | [deletionTuran_mixed](MixedForest/DeletionFamily.lean) |
+| One edge deleted | $\text{ex}(n,F^-)=\text{AR}(n,F)-1$ for $n\ge N+\delta$ | [deletionTuran_mixed](MixedForest/DeletionFamily.lean) |
 | First two hosts | $2\in F$ and at least two odd components, $n=N,N+1$ | [firstNonspanning, deletionTuran_spanning, spanningDifference](MixedForest/FirstHosts.lean) |
 | Four or more longer odd paths | All hosts without a component of order two, allowing any number of triples and even components | [noPairFromFour](MixedForest/FinalWindows.lean) |
 | Seven or more longer odd paths | All hosts without a component of order two, allowing any number of triples and even components | [noPairMany](MixedForest/ManyOdds.lean) |
@@ -38,8 +38,8 @@ For $n=N$ with $\delta=1$ the value is $\binom{N-3}{2}+1+\mathbf 1_{3\notin F}$.
 | Two odd paths with an edge and a triple | Every host if $h\ge9$ | [twoOddTripleNine](MixedForest/ReducedBand.lean) |
 | Edge with at most one odd path longer than three | Every host if $h\ge q+7$ | [edgeAtMostOneLong](MixedForest/ReducedBand.lean) |
 | Edge with at least three longer odd paths | Reduction to the same number of longer odd paths without triples and the same difference $h-q$ | [reduceWithEdge](MixedForest/ReducedBand.lean) |
-| Larger hosts without $P_2$ | Once the statement holds for $N\le n$ with $B_b(n-1)+\eta<\binom{N-2}2$, it holds at all hosts for this list without $P_3$. | [noPairPropagation](MixedForest/OneLater.lean) |
-| Larger hosts with $P_2$ | For $q\ge2$ with no triple, or $q=2$ and $h\ge5$, the nonspanning statement reduces to $N<n$ with $B_b(n-1)+\eta<\binom{N-3}2$. | [pairPropagation](MixedForest/PairLater.lean) |
+| Larger hosts without $P_2$ | Once the statement holds for $N\le n$ with $B_b(n-1)+\eta<\binom{N-2}{2}$, it holds at all hosts for this list without $P_3$. | [noPairPropagation](MixedForest/OneLater.lean) |
+| Larger hosts with $P_2$ | For $q\ge2$ with no triple, or $q=2$ and $h\ge5$, the nonspanning statement reduces to $N<n$ with $B_b(n-1)+\eta<\binom{N-3}{2}$. | [pairPropagation](MixedForest/PairLater.lean) |
 | Reduction of even blocks | When there are at least three even components, concatenate all except one into a second even path while retaining a genuine edge if present. | [reduceEvens, regroupValue](MixedForest/Regroup.lean) |
 | Internal cycles in the finite transition | Every mixed list of orders at least four. A counterexample has internal circumference between $2b+2$ and $2b+q+1=N-3$ in a tight representative. Both flags are included. | [exactCycleExclusion, NoPairCase.window](MixedForest/FiniteCorridor.lean) |
 | One odd component | Every host, all even orders and multiplicities, including literal edge components | [oneOddClassification](MixedForest/FirstOdd.lean) |
@@ -51,9 +51,9 @@ For $n=N$ with $\delta=1$ the value is $\binom{N-3}{2}+1+\mathbf 1_{3\notin F}$.
 ## Closing the upper bound
 
 [BadCase](MixedForest/BadCase.lean) proves that the classification is equivalent to the nonexistence of a minimal counterexample. Here $N$ is the order, $q$ the number of odd components, $h$ the matching budget, $b=h-2$, $B_b$ the split count and $\eta$ the indicator of a unique even component. Every minimal counterexample must have at most two even components, a component of order at least four and
-$N<n<64N^2$, $5N<4n+\operatorname{initialPrice}(F)$. The following necessary conditions are kernel-checked.
+$N<n<64N^2$, $5N<4n+\text{initialPrice}(F)$. The following necessary conditions are kernel-checked.
 
-* Without an edge there is no triple, and $B_b(n-1)+\eta<\binom{N-2}2$. [Critical.shortWindow](MixedForest/FiniteCorridor.lean) excludes the entire exact-cycle case. [Critical.atLeastTwoLong](MixedForest/FirstOdd.lean) forces at least two odd components of order at least five.
+* Without an edge there is no triple, and $B_b(n-1)+\eta<\binom{N-2}{2}$. [Critical.shortWindow](MixedForest/FiniteCorridor.lean) excludes the entire exact-cycle case. [Critical.atLeastTwoLong](MixedForest/FirstOdd.lean) forces at least two odd components of order at least five.
 * [Critical.edgeFree](MixedForest/PairBoundary.lean) shows that a minimal counterexample cannot contain a component of order two. This uses induction on smaller mixed forests, including cases without an edge.
 
 More precisely, [classification_iff_short_window](MixedForest/PairBoundary.lean) proves an equivalence with excluding `ShortWindow` for $q\ge2$ and at most two even components. The remaining cycles have lengths $2b+2$ through $2b+q+1=N-3$. The induction in [criticalExists](MixedForest/BadCase.lean) provides the smaller forest formulas. It minimizes the host order, then the forest order, then the number of components.
