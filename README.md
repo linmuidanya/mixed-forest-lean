@@ -16,7 +16,7 @@ theorem MixedForest.antiRamsey_mixed (n : Nat) (orders : List Nat)
 
 [Download the 93-page AI-assisted working draft](Mixed-Linear-Forests-AI-Assisted-Working-Draft.pdf) (24 December 2026).
 
-**Author’s personal proof review pending.** This is not a final author-checked paper. The exact theorem has a separate, machine-checked Lean 4 proof; that verification does not certify every passage of the manuscript exposition. The source archive remains unchanged.
+**This version has not undergone human review. Author’s personal proof review pending.** This is not a final author-checked paper. The exact theorem has a separate, machine-checked Lean 4 proof; that verification does not certify every passage of the manuscript exposition. The source archive remains unchanged.
 
 ## Read the proof
 
