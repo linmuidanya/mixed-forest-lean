@@ -1,0 +1,11 @@
+name = "mixed_forest_lean"
+version = "0.1.0"
+defaultTargets = ["MixedForest"]
+
+[[require]]
+name = "even_forest_lean"
+git = "https://github.com/linmuidanya/even-forest-lean.git"
+rev = "350d369fad576b68750587638eb0abd7b0d176e2"
+
+[[lean_lib]]
+name = "MixedForest"
